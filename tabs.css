@@ -1,0 +1,233 @@
+/* tabs.css
+   Accessible design system (50+ audience): large bold headings, body text 16px and up,
+   dark text on light backgrounds, big tap targets, visible focus.
+   Also holds the layout for the Community Watch and Civic Pulse tabs.
+   Spacing uses margins (not flex "gap") so it also works in older in-app browsers. */
+
+:root{--tabbar-h:78px}
+
+/* ---------- Bottom navigation: bigger icons and labels ---------- */
+body{padding-bottom:calc(var(--tabbar-h) + var(--safe-b) + 10px)}
+.tabbar{height:calc(var(--tabbar-h) + var(--safe-b));padding-top:6px}
+.tabbar button{min-height:64px;font-size:0.9375rem;font-weight:700;padding:6px 0}
+.tabbar button svg{width:28px;height:28px}
+.tabbar button.active{box-shadow:inset 0 4px 0 var(--gold)}
+
+/* ---------- Existing feed: larger, easier-to-read type ---------- */
+.brand{min-width:0}
+.brand-name{font-size:1.1875rem;white-space:nowrap}
+.icon-btn{width:44px;height:44px}
+.chip{font-size:1rem;padding:12px 18px;min-height:48px}
+.hero-text h2{font-size:1.375rem}
+.hero-meta{font-size:0.9375rem}
+.card h3{font-size:1.125rem;line-height:1.35}
+.card-meta{font-size:0.9375rem}
+.more-btn{font-size:1.0625rem;min-height:52px}
+.status{font-size:1rem}
+.reader-body h1{font-size:1.75rem}
+.reader-meta{font-size:0.9375rem}
+.reader-content{font-size:1.1875rem;line-height:1.75}
+.reader-cta{font-size:1.0625rem;min-height:52px}
+
+/* ---------- Source buttons on Home ---------- */
+.sources{display:flex;overflow-x:auto;padding:12px 14px 0;scrollbar-width:none}
+.sources::-webkit-scrollbar{display:none}
+.sources button{flex:none;margin-right:8px;min-height:48px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--text);font-size:1rem;font-weight:700}
+.sources button.active{background:var(--text);color:var(--bg);border-color:var(--text)}
+.sources[hidden]{display:none}
+
+/* ---------- Panels (Community Watch / Civic Pulse) ---------- */
+.panel{--p-bg:#F3F5F9;--p-card:#FFFFFF;--p-text:#0B1020;--p-muted:#3F4A66;--p-line:#B9C2D6;--p-accent:#0B1F3A;
+  background:var(--p-bg);color:var(--p-text);font-size:1.125rem;line-height:1.5;padding:18px 16px 28px;min-height:calc(100vh - 64px - var(--tabbar-h))}
+.panel[hidden],.panel [hidden]{display:none}
+.panel *{box-sizing:border-box}
+.panel.mothelo{--p-accent:#111111}
+.panel.rcos{padding-bottom:210px}
+.panel :focus-visible,.kit-sheet :focus-visible,.sources button:focus-visible,.tabbar button:focus-visible{outline:4px solid #1D4ED8;outline-offset:2px}
+.panel p{margin:0}
+.panel-title{font-family:Poppins,Inter,sans-serif;font-size:1.875rem;line-height:1.15;font-weight:800;margin:0 0 6px}
+.panel-sub{font-size:1.125rem;color:var(--p-muted);margin:0 0 14px!important}
+.panel h2{font-family:Poppins,Inter,sans-serif;font-size:1.5rem;line-height:1.2;font-weight:800;margin:0 0 6px}
+.panel h3{font-family:Poppins,Inter,sans-serif;font-size:1.375rem;line-height:1.25;font-weight:800;margin:0 0 8px}
+.sample-strip{background:#FFF3D6;border:2px solid #C79100;color:#4A3200;font-size:1rem;font-weight:700;padding:10px 12px;border-radius:12px;margin:0 0 16px}
+
+/* ---------- Segmented control ---------- */
+.kit-seg{display:flex;border:3px solid var(--p-accent,#0B1F3A);border-radius:14px;overflow:hidden;background:#fff}
+.kit-seg button{flex:1 1 0;min-height:58px;border:0;background:#fff;color:#0B1020;font:inherit;font-weight:800;font-size:1.125rem;padding:8px 6px;cursor:pointer}
+.kit-seg button+button{border-left:3px solid var(--p-accent,#0B1F3A)}
+.kit-seg button.on{background:var(--p-accent,#0B1F3A);color:#fff}
+.kit-seg-small button{min-height:52px;font-size:1.0625rem}
+
+/* ---------- Buttons ---------- */
+.btn{display:block;width:100%;border:0;border-radius:14px;font-family:inherit;font-weight:800;font-size:1.1875rem;min-height:60px;padding:14px 18px;cursor:pointer;text-align:center;text-decoration:none;line-height:1.25;margin-top:14px}
+.btn-xl{min-height:68px;font-size:1.3125rem}
+.btn:active{transform:translateY(2px)}
+.btn[disabled]{opacity:.65;cursor:default}
+.btn-alert{background:#B71C1C;color:#fff;box-shadow:0 4px 0 #7A1212}
+.btn-navy{background:#0B1F3A;color:#fff}
+.btn-gold{background:#E3B84B;color:#0B1F3A;margin-top:0}
+.btn-dark{background:#111;color:#fff}
+.btn-orange{background:#FF7A2F;color:#111;box-shadow:0 4px 0 #A93D08}
+.btn-ghost{background:#fff;color:#0B1020;border:3px solid #5B6684}
+.n-ico,.kit-ico{display:inline-block;vertical-align:middle}
+.n-ico svg,.kit-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.btn .n-ico{margin-right:10px}
+.btn .n-ico svg{width:28px;height:28px}
+.wc-report{margin-top:16px;margin-bottom:6px}
+
+/* ---------- Cards ---------- */
+.n-card{display:block;width:100%;text-align:left;background:var(--p-card);color:var(--p-text);border:2px solid var(--p-line);border-radius:18px;padding:18px;margin-top:14px;font:inherit;font-size:1.125rem}
+.n-card.just{border-color:#B71C1C;box-shadow:0 0 0 3px #F7C6C6}
+.n-card.ph{border-style:dashed;background:#F7F8FC}
+.n-row{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+.n-row>*+*{margin-left:10px}
+.n-name{font-size:1.25rem;line-height:1.3}
+.n-line{margin:4px 0}
+.n-meta{display:inline-block;font-size:1rem;font-weight:600;color:var(--p-muted);margin-right:14px}
+.n-meta .n-ico{margin-right:6px;vertical-align:-4px}
+.n-tag{display:inline-block;font-size:0.9375rem;font-weight:700;background:#EAEFF8;color:#0B1020;border-radius:8px;padding:3px 10px}
+.n-text{font-size:1.125rem;line-height:1.55;margin:10px 0!important}
+.n-confirm{font-size:1rem;font-weight:700;color:#0B4A22;margin-top:8px!important}
+.n-empty,.n-loading{font-size:1.125rem;color:var(--p-muted);padding:18px 0}
+.kit-badge{display:inline-block;flex:none;font-size:0.9375rem;font-weight:800;padding:5px 12px;border-radius:999px;border:2px solid;white-space:nowrap;line-height:1.3}
+.kit-badge .kit-ico{margin-right:5px;vertical-align:-3px}
+.kit-badge .kit-ico svg{width:16px;height:16px;stroke-width:3}
+.kit-badge.ok{background:#E3F4E8;color:#0B4A22;border-color:#2E8B57}
+.kit-badge.warn{background:#FFF3D6;color:#5A3A00;border-color:#C79100}
+.kit-badge.info{background:#E6EEFF;color:#0B2A7A;border-color:#2F5BD6}
+
+/* ---------- Good Samaritan ---------- */
+.wc-good{background:#E8F5EC;border:3px solid #2E8B57;border-radius:20px;padding:16px;margin-top:20px}
+.wc-good-head{display:flex;align-items:center;color:#0B4A22}
+.wc-good-head .n-ico{margin-right:10px}
+.wc-good-head .n-ico svg{width:30px;height:30px;fill:#F2B90D;stroke:#0B4A22}
+.wc-good-head h2{margin:0;color:#0B4A22}
+.wc-good-sub{font-size:1.0625rem;color:#0B4A22;margin:4px 0 2px!important}
+.n-card.good{border-color:#2E8B57}
+.btn-thanks{display:block;width:100%;min-height:58px;margin-top:10px;border:3px solid #2E8B57;border-radius:14px;background:#fff;color:#0B4A22;font:inherit;font-weight:800;font-size:1.125rem;cursor:pointer}
+.btn-thanks .n-ico{margin-right:8px}
+.btn-thanks .n-ico svg{width:24px;height:24px}
+.btn-thanks.on{background:#1E6B3E;color:#fff}
+.btn-thanks.on .n-ico svg{fill:#fff}
+.wc-filter{margin-top:22px}
+.wc-feed-title{margin-top:18px!important}
+
+/* ---------- Sticky RCOS banner ---------- */
+.rcos-sticky{position:fixed;left:0;right:0;bottom:calc(var(--tabbar-h) + var(--safe-b));z-index:30;max-width:720px;margin:0 auto;background:#0B1F3A;color:#fff;padding:12px 16px 14px;border-top:4px solid #E3B84B;box-shadow:0 -8px 24px rgba(0,0,0,.3)}
+.rcos-sticky[hidden]{display:none}
+.rs-text{font-size:1.0625rem;line-height:1.35;margin-bottom:10px}
+.rs-text strong{display:block;font-size:1.125rem}
+
+/* ---------- Notes, footers ---------- */
+.kit-note{background:#FFF3D6;border-left:6px solid #C79100;padding:12px 14px;border-radius:8px;font-size:1.0625rem;line-height:1.5;margin:14px 0;color:#2E2000}
+.kit-note a{color:#0B2A7A;font-weight:800;text-decoration:underline}
+.rcos-note{background:#E6EEFF;border-left-color:#0B1F3A;color:#0B1020}
+.panel-foot{margin-top:26px;border-top:2px solid var(--p-line);padding-top:14px;font-size:1rem;color:var(--p-muted)}
+.panel-foot p+p,.panel-foot .kit-note{margin-top:10px}
+.panel-foot .powered{font-weight:700;color:var(--p-text)}
+
+/* ---------- Civic Pulse ---------- */
+.cp-region{margin-top:14px}
+.cp-region .kit-label{font-size:1rem;color:var(--p-muted);margin-bottom:6px}
+.cp-h2{margin-top:22px!important}
+.cp-live{margin-top:20px}
+.n-link{cursor:pointer;border-color:#5B6684}
+.n-link-title{display:block;font-size:1.1875rem;line-height:1.35;margin-bottom:6px}
+.n-link-go{display:block;font-weight:800;color:#A93D08;font-size:1.0625rem;margin-top:6px}
+.ev-top{display:flex;align-items:flex-start}
+.ev-date{flex:none;width:78px;text-align:center;background:#111;color:#fff;border-radius:14px;padding:10px 4px;margin-right:14px}
+.ev-date b{display:block;font-family:Poppins,Inter,sans-serif;font-size:2rem;line-height:1.05}
+.ev-date span{display:block;font-size:1rem;font-weight:800;text-transform:uppercase;color:#FFB07A}
+.ev-main{min-width:0;flex:1}
+.ev-talent{font-size:1.0625rem;font-weight:700;color:#7A2E05;margin:10px 0 0!important}
+.n-card.ev .n-line:last-of-type{margin-bottom:6px}
+.poll-opt{display:block;width:100%;min-height:62px;margin-top:10px;padding:12px 16px;text-align:left;font:inherit;font-size:1.1875rem;font-weight:800;color:#0B1020;background:#fff;border:3px solid #5B6684;border-radius:14px;cursor:pointer}
+.poll-opt:active{background:#FFE8D6;border-color:#A93D08}
+.poll-res{position:relative;margin-top:10px;border:3px solid #5B6684;border-radius:14px;overflow:hidden;background:#fff}
+.poll-res.mine{border-color:#A93D08}
+.poll-bar{position:absolute;top:0;left:0;bottom:0;background:#FFD9BF}
+.poll-row{position:relative;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;font-size:1.1875rem;font-weight:800}
+.m-cta{background:#111;color:#fff;border-radius:20px;padding:20px;margin-top:26px;border-top:6px solid #FF7A2F}
+.m-cta h2{color:#fff}
+.m-cta p{color:#EDEDED;font-size:1.125rem}
+.m-intro{background:#FFF1E6;border-left:6px solid #A93D08;border-radius:8px;padding:14px;margin-bottom:18px;font-size:1.0625rem;line-height:1.5}
+.m-intro h3{margin:0 0 6px;color:#7A2E05}
+.m-intro ul{margin:10px 0;padding-left:22px}
+.m-intro li{margin:4px 0}
+
+/* ---------- Bottom sheets and forms ---------- */
+.kit-lock{overflow:hidden}
+.kit-sheet-wrap{position:fixed;top:0;left:0;right:0;bottom:0;z-index:80;background:rgba(0,6,16,.72);display:flex;align-items:flex-end;justify-content:center}
+.kit-sheet{width:100%;max-width:640px;max-height:94vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;color:#0B1020;border-radius:24px 24px 0 0;font-size:1.125rem;line-height:1.5;box-sizing:border-box}
+.kit-sheet *{box-sizing:border-box}
+.kit-sheet-head{position:sticky;top:0;z-index:2;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:3px solid #0B1F3A}
+.kit-sheet-wrap.mothelo .kit-sheet-head{border-bottom-color:#FF7A2F}
+.kit-sheet-head h2{margin:0;padding-right:10px;font-family:Poppins,Inter,sans-serif;font-size:1.5rem;line-height:1.2;font-weight:800;min-width:0}
+.kit-sheet-close{flex:none;min-height:52px;padding:0 14px;border:3px solid #0B1020;background:#fff;border-radius:12px;font:inherit;font-weight:800;font-size:1.0625rem;color:#0B1020;cursor:pointer}
+.kit-sheet-close .kit-ico{margin-right:6px;vertical-align:-5px}
+.kit-sheet-body{padding:16px 16px calc(28px + env(safe-area-inset-bottom,0px))}
+.kit-sheet h3{font-family:Poppins,Inter,sans-serif;font-size:1.375rem;font-weight:800;margin:0 0 8px}
+.kit-sheet p{margin:10px 0}
+.kit-field{margin-bottom:20px}
+.kit-field label,.kit-label{display:block;font-weight:800;font-size:1.125rem;margin-bottom:6px}
+.kit-req{color:#B71C1C}
+.kit-opt{font-weight:600;color:#3F4A66;font-size:1rem}
+.kit-help{font-size:1rem;color:#3F4A66;margin-bottom:8px}
+.kit-field input[type=text],.kit-field input[type=tel],.kit-field input[type=email],.kit-field textarea{display:block;width:100%;min-height:60px;font:inherit;font-size:1.1875rem;padding:12px 14px;border:3px solid #5B6684;border-radius:12px;background:#fff;color:#0B1020}
+.kit-field textarea{min-height:140px;resize:vertical}
+.kit-field input:focus,.kit-field textarea:focus{border-color:#1D4ED8;outline:none;box-shadow:0 0 0 4px #BBD0FF}
+.kit-field.has-error input,.kit-field.has-error textarea{border-color:#B71C1C}
+.kit-error{color:#B71C1C;font-weight:800;font-size:1rem;margin-top:6px}
+.kit-error:empty{display:none}
+.kit-choice{display:block;width:100%;min-height:60px;margin-bottom:10px;text-align:left;padding:12px 16px;font:inherit;font-weight:700;font-size:1.125rem;border:3px solid #5B6684;border-radius:12px;background:#fff;color:#0B1020;cursor:pointer}
+.kit-choice.on{border-color:#0B1F3A;background:#0B1F3A;color:#fff}
+.kit-choice.on::before{content:"\2714  "}
+.kit-sheet-wrap.mothelo .kit-choice.on{border-color:#111;background:#111}
+.kit-check-row{display:flex;align-items:flex-start;font-weight:700;font-size:1.125rem;margin:0;cursor:pointer}
+.kit-check-row input{flex:none;width:32px;height:32px;margin:2px 14px 0 0}
+.kit-row{border-bottom:2px solid #E1E6F0;padding:10px 0}
+.kit-row-label{font-size:1rem;font-weight:800;color:#7A2E05;text-transform:uppercase;letter-spacing:.4px}
+.kit-row-value{font-size:1.1875rem;font-weight:600;margin-top:2px}
+.thanks-mark{width:72px;height:72px;border-radius:50%;background:#E3F4E8;border:3px solid #2E8B57;margin:8px auto 14px;color:#0B4A22;padding:16px}
+.thanks-mark svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;display:block}
+.thanks-title{text-align:center}
+
+
+/* =====================  Adjustable text size  =====================
+   Every font size above is in rem, so this one line scales the whole app.
+   --fs is set by the Aa button: Small .8, Standard .9 (default), Large 1.05, Extra large 1.2 */
+html{font-size:calc(16px * var(--fs, .9))}
+
+/* ---------- Header: Kutullo Pulse by Angel Media (fixed px so it never wraps or overflows) ---------- */
+.topbar{padding-left:14px;padding-right:8px}
+.brand{flex:1;min-width:0;gap:0}
+.brand-logo{width:40px;height:40px;border-radius:10px;background:#000;margin-right:10px;flex:none}
+.brand-text{min-width:0}
+.brand-name{font-size:19px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{font-size:12px;font-weight:600;letter-spacing:.3px;white-space:nowrap}
+.top-actions{flex:none;gap:0}
+.icon-btn{width:44px;height:44px}
+.aa-btn span{font-family:Poppins,Inter,sans-serif;font-weight:800;font-size:18px;letter-spacing:-.5px}
+@media (max-width:380px){.icon-btn{width:40px;height:40px}.brand-name{font-size:17px}.brand-logo{width:36px;height:36px}}
+
+/* ---------- Bolo TV, the brand inside the app ---------- */
+.brandstrip{display:flex;align-items:center;margin:12px 14px 0;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.brandstrip[hidden]{display:none}
+.brandstrip img{flex:none;width:52px;height:52px;border-radius:12px;margin-right:12px;background:#000}
+.bs-name{font-family:Poppins,Inter,sans-serif;font-weight:800;font-size:1.1875rem;line-height:1.15}
+.bs-sub{font-size:.875rem;color:var(--muted);line-height:1.35;margin-top:2px}
+
+/* ---------- Floating install button (bottom right, above the tab bar) ---------- */
+.install-float{position:fixed;right:14px;bottom:calc(var(--tabbar-h) + var(--safe-b) + 14px);z-index:25;display:flex;align-items:center;background:var(--gold);color:#fff;border-radius:999px;box-shadow:0 8px 24px rgba(0,20,80,.35)}
+.install-float[hidden]{display:none}
+.if-main{display:flex;align-items:center;background:none;border:0;color:#fff;font:inherit;font-weight:800;font-size:1.0625rem;min-height:54px;padding:0 6px 0 18px;cursor:pointer}
+.if-main svg{width:24px;height:24px;margin-right:8px}
+.if-x{background:none;border:0;color:#fff;width:44px;min-height:54px;font-size:26px;line-height:1;cursor:pointer;opacity:.95}
+body[data-tab="watch"] .install-float{display:none}
+
+/* ---------- Text size sheet + About sheet ---------- */
+.fs-sample{background:#F3F5F9;border:2px solid #B9C2D6;border-radius:14px;padding:14px 16px;margin:6px 0 4px}
+.fs-sample strong{display:block;font-family:Poppins,Inter,sans-serif;font-size:1.25rem}
+.fs-sample p{margin:6px 0 0}
+.sheet-card{max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.sheet-by img{width:56px;height:56px;border-radius:12px;object-fit:cover;background:#000;flex:none;margin-right:12px}
